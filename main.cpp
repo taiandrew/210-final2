@@ -8,12 +8,14 @@
 #include <string>
 #include <array>
 #include <deque>
+#include <vector>
 
 using namespace std;
 
 // Constants
 const string FILENAME_1 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers1.txt";
 const string FILENAME_2 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers2.txt";
+const string FILENAME_3 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers3.txt";
 const int MAX_CUSTOMERS = 100;
 const int N_PERIODS = 10;
 
@@ -60,6 +62,7 @@ int main() {
     // Simulation of booths : booth1: SLL; booth2: deque
     CustomerNode* booth1Head = nullptr;
     deque <Customer> booth2;
+    vector <Customer> booth3;
 
     cout << "Time period 0:" << endl;
     cout << " Booth 1" << endl;
@@ -69,7 +72,11 @@ int main() {
     cout << " Booth 2" << endl;
     for (int i = 0; i < 3; i++) {
         add_customer_deque(booth2, customers2);
-    }        
+    }
+    cout << " Booth 3" << endl;
+    for (int i = 0; i < 3; i++) {
+
+    }
 
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
@@ -182,7 +189,7 @@ int prob() {
     return rand() % 100 + 1;
 }
 
-void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers) {
+void add_customer_deque(deque <Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers) {
     // Adds a customer to the deque by selecting a random entry in the customers array
 
     int index = rand() % MAX_CUSTOMERS;
@@ -192,13 +199,36 @@ void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOM
     cout << "\t" << customer.name << " arrived." << endl;
 }
 
-void serve_customer_deque(deque<Customer>& booth) {
+void serve_customer_deque(deque <Customer>& booth) {
     // Simulates serving the front customer in the deque
 
     if (!booth.empty()) {
         const Customer& customer = booth.front();
         cout << "\t" << customer.name << " served " << customer.order << endl;
         booth.pop_front();
+    } else {
+        cout << "\t" << "Line is empty." << endl;
+    }
+}
+
+void add_customer_vector(vector <Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers) {
+    // Adds a customer to the vector by selecting a random entry in the customers array
+
+    int index = rand() % MAX_CUSTOMERS;
+    const Customer& customer = customers[index];
+
+    booth.push_back(customer);
+    cout << "\t" << customer.name << " arrived." << endl;
+}
+
+void serve_customer_vector(vector <Customer>& booth) {
+    // Simulates serving the front customer in the vector
+
+    if (!booth.empty()) {
+        const Customer& customer = booth.front();
+        cout << "\t" << customer.name << " served " << customer.order << endl;
+        
+        
     } else {
         cout << "\t" << "Line is empty." << endl;
     }
