@@ -38,7 +38,6 @@ void remove_head_sll(CustomerNode*& head);
 void serve_customer_sll(CustomerNode*& head);
 int prob();
 void print_sll(const CustomerNode* head);
-
 void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 void serve_customer_deque(deque<Customer>& booth);
 
@@ -57,22 +56,6 @@ int main() {
 
     array<Customer, MAX_CUSTOMERS> customers2;
     read_customer_data(FILENAME_2, customers2);
-
-    /*
-    array<Customer, MAX_CUSTOMERS> customers;
-    ifstream inFile(FILENAME_1);
-    if (!inFile) {
-        cerr << "Error opening file." << endl;
-        return 1;
-    }
-    int customerCount = 0;
-    string name, order;
-    while (customerCount < MAX_CUSTOMERS && inFile >> name >> order) {
-        customers[customerCount] = Customer{name, order};
-        customerCount++;
-    }
-    inFile.close();
-    //print_customer_array(customers, customerCount); */
 
     // Simulation of booths : booth1: SLL; booth2: deque
     CustomerNode* booth1Head = nullptr;
