@@ -33,10 +33,14 @@ struct CustomerNode {
     CustomerNode* next;
 };
 
+// -----------------------
 // Function prototypes
+// -----------------------
+// Reading data
 int read_customer_data(const string& filename, array<Customer, MAX_CUSTOMERS>& customers);
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
 
+// SLL / booth1
 void add_node_sll(CustomerNode*& head, const string& name, const string& order);
 void add_customer_sll(CustomerNode*& head, const array<Customer, MAX_CUSTOMERS>& customers);
 void remove_head_sll(CustomerNode*& head);
@@ -45,12 +49,15 @@ void print_sll(const CustomerNode* head);
 
 int prob();
 
+// Deque / booth2
 void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 void serve_customer_deque(deque<Customer>& booth);
 
+// Vector / booth3
 void add_customer_vector(vector<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 int serve_customer_vector(vector<Customer>& booth, int idx);
 
+// List / booth4
 void add_customer_list(list<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 void serve_customer_list(list<Customer>& booth);
 
