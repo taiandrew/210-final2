@@ -7,6 +7,7 @@
 #include <fstream>
 #include <string>
 #include <array>
+#include <deque>
 
 using namespace std;
 
@@ -60,21 +61,29 @@ int main() {
     inFile.close();
     //print_customer_array(customers, customerCount);
 
-    // Simulation of coffee booth with singly linked list
-    CustomerNode* head = nullptr;
-    
+    // Simulation of booths : booth1: SLL; booth2: deque
+    CustomerNode* booth1Head = nullptr;
+    deque <Customer> booth2;
+
     cout << "Time period 0:" << endl;
+    cout << " Booth 1" << endl;
     for (int i = 0; i < 3; i++) {
-        add_customer_sll(head, customers);
+        add_customer_sll(booth1Head, customers);
     }
-    //print_sll(head);
-    
+    cout << " Booth 2" << endl;
+    for (int i = 0; i < 3; i++) {
+        int index = rand() % MAX_CUSTOMERS;
+        booth2.push_back(customers[index]);
+        cout << "\t" << customers[index].name << " arrived." << endl;
+    }
+        
+
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
-        serve_customer_sll(head);
+        serve_customer_sll(booth1Head);
         int pr = prob();
         if (pr <= 50) {
-            add_customer_sll(head, customers);
+            add_customer_sll(booth1Head, customers);
         }
 
     }
