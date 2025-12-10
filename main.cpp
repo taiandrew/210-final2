@@ -45,14 +45,14 @@ int main() {
     }
     inFile.close();
 
-    print_customer_array(customers, customerCount);
+    //print_customer_array(customers, customerCount);
 
     return 0;
 }
 
 // Programmer functions
 void print_customer_array(const array<Customer, 100>& customers, int count) {
-    // Prints an array of customer objects
+    // Prints an array of customer objects; mostly for testing
 
     for (int i = 0; i < count; i++) {
         cout << customers[i].name << " " << customers[i].order << endl;
