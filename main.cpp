@@ -27,7 +27,19 @@ struct CustomerNode {
 int main() {
 
     // Read file into array of Customers
-
+    array<Customer, 100> customers;
+    ifstream inFile(FILENAME);
+    if (!inFile) {
+        cerr << "Error opening file." << endl;
+        return 1;
+    }
+    int customerCount = 0;
+    string name, order;
+    while (customerCount < MAX_CUSTOMERS && inFile >> name >> order) {
+        customers[customerCount] = Customer{name, order};
+        customerCount++;
+    }
+    inFile.close();
 
     return 0;
 }
