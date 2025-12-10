@@ -2,6 +2,7 @@
 // IDE: VS Code
 
 #include <cstdlib>
+#include <ctime>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -40,6 +41,9 @@ void print_sll(const CustomerNode* head);
 // -----------------------
 int main() {
 
+    // Random seed
+    srand(static_cast<unsigned int>(time(0)));
+
     // Read file into array of Customers
     array<Customer, MAX_CUSTOMERS> customers;
     ifstream inFile(FILENAME);
@@ -58,10 +62,13 @@ int main() {
 
     // Simulation of coffee booth with singly linked list
     CustomerNode* head = nullptr;
+    
+    cout << "Time period 0:" << endl;
     for (int i = 0; i < 3; i++) {
         add_customer_sll(head, customers);
     }
     //print_sll(head);
+    
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
         serve_customer_sll(head);
@@ -108,7 +115,7 @@ void add_customer_sll(CustomerNode*& head, const array<Customer, MAX_CUSTOMERS>&
     const Customer& customer = customers[index];
 
     add_node_sll(head, customer.name, customer.order);
-    cout << customer.name << " arrived." << endl;
+    cout << "\t" << customer.name << " arrived." << endl;
 }
 
 void remove_head_sll(CustomerNode*& head) {
@@ -125,10 +132,10 @@ void serve_customer_sll(CustomerNode*& head) {
     // Simulates serving the head customer
 
     if (head) {
-        cout << head->name << " served " << head->order << endl;
+        cout << "\t" << head->name << " served " << head->order << endl;
         remove_head_sll(head);
     } else {
-        cout << "Line is empty." << endl;
+        cout << "\t" << "Line is empty." << endl;
     }
 }
 
