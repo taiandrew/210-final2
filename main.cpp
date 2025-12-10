@@ -67,7 +67,7 @@ int main() {
     CustomerNode* booth1Head = nullptr;
     deque <Customer> booth2;
     vector <Customer> booth3;
-    static int idx = 0; // To keep track of vector front of line
+    int idx = 0; // To keep track of vector front of line
 
     cout << "Time period 0:" << endl;
     cout << " Booth 1" << endl;
@@ -240,8 +240,8 @@ int serve_customer_vector(vector <Customer>& booth, int idx) {
         Customer customer = booth[idx];
         cout << "\t" << customer.name << " served " << customer.order << endl;
         idx++;
-        return idx;
     } else {
         cout << "\t" << "Line is empty." << endl;
     }
+    return idx;
 }
