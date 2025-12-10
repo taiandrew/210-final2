@@ -36,16 +36,21 @@ struct CustomerNode {
 // Function prototypes
 int read_customer_data(const string& filename, array<Customer, MAX_CUSTOMERS>& customers);
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
+
 void add_node_sll(CustomerNode*& head, const string& name, const string& order);
 void add_customer_sll(CustomerNode*& head, const array<Customer, MAX_CUSTOMERS>& customers);
 void remove_head_sll(CustomerNode*& head);
 void serve_customer_sll(CustomerNode*& head);
-int prob();
 void print_sll(const CustomerNode* head);
+
+int prob();
+
 void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 void serve_customer_deque(deque<Customer>& booth);
+
 void add_customer_vector(vector<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 int serve_customer_vector(vector<Customer>& booth, int idx);
+
 void add_customer_list(list<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 void serve_customer_list(list<Customer>& booth);
 
@@ -193,17 +198,6 @@ void remove_head_sll(CustomerNode*& head) {
     }
 }
 
-void serve_customer_sll(CustomerNode*& head) {
-    // Simulates serving the head customer
-
-    if (head) {
-        cout << "\t" << head->name << " served " << head->order << endl;
-        remove_head_sll(head);
-    } else {
-        cout << "\t" << "Line is empty." << endl;
-    }
-}
-
 void print_sll(const CustomerNode* head) {
     // Prints the singly linked list; mostly for testing
 
@@ -213,6 +207,17 @@ void print_sll(const CustomerNode* head) {
         tmp = tmp->next;
     }
     cout << endl;
+}
+
+void serve_customer_sll(CustomerNode*& head) {
+    // Simulates serving the head customer
+
+    if (head) {
+        cout << "\t" << head->name << " served " << head->order << endl;
+        remove_head_sll(head);
+    } else {
+        cout << "\t" << "Line is empty." << endl;
+    }
 }
 
 int prob() {
