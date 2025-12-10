@@ -47,6 +47,10 @@ int main() {
 
     //print_customer_array(customers, customerCount);
 
+    // Simulation of coffee booth with singly linked list
+    CustomerNode* head = nullptr;
+
+
     return 0;
 }
 
@@ -57,4 +61,11 @@ void print_customer_array(const array<Customer, 100>& customers, int count) {
     for (int i = 0; i < count; i++) {
         cout << customers[i].name << " " << customers[i].order << endl;
     }
+}
+
+void add_customer_sll(CustomerNode*& head, const string& name, const string& order) {
+    // Adds a customer to the end of the singly linked list
+
+    CustomerNode* newNode = new CustomerNode{name, order, nullptr};
+
 }
