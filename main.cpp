@@ -9,6 +9,7 @@
 #include <array>
 #include <deque>
 #include <vector>
+#include <list>
 
 using namespace std;
 
@@ -16,6 +17,7 @@ using namespace std;
 const string FILENAME_1 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers1.txt";
 const string FILENAME_2 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers2.txt";
 const string FILENAME_3 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers3.txt";
+const string FILENAME_4 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers4.txt";
 const int MAX_CUSTOMERS = 100;
 const int N_PERIODS = 10;
 
@@ -44,6 +46,8 @@ void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOM
 void serve_customer_deque(deque<Customer>& booth);
 void add_customer_vector(vector<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 int serve_customer_vector(vector<Customer>& booth, int idx);
+void add_customer_list(list<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
+void serve_customer_list(list<Customer>& booth);
 
 // -----------------------
 // Main
@@ -63,11 +67,15 @@ int main() {
     array<Customer, MAX_CUSTOMERS> customers3;
     read_customer_data(FILENAME_3, customers3);
 
+    array<Customer, MAX_CUSTOMERS> customers4;
+    read_customer_data(FILENAME_4, customers4);
+
     // Simulation of booths : booth1: SLL; booth2: deque
     CustomerNode* booth1Head = nullptr;
     deque <Customer> booth2;
     vector <Customer> booth3;
     int idx = 0; // To keep track of vector front of line
+    list <Customer> booth4;
 
     // Initial 3 customers
     cout << "Time period 0:" << endl;
@@ -82,6 +90,10 @@ int main() {
     cout << " Booth 3" << endl;
     for (int i = 0; i < 3; i++) {
         add_customer_vector(booth3, customers3);
+    }
+    cout << " Booth 4" << endl;
+    for (int i = 0; i < 3; i++) {
+        add_customer_list(booth4, customers4);
     }
 
     // Time periods
@@ -104,6 +116,12 @@ int main() {
         idx = serve_customer_vector(booth3, idx);
         if (prob() <= 50) {
             add_customer_vector(booth3, customers3);
+        }
+
+        cout << " Booth 4" << endl;
+        serve_customer_list(booth4);
+        if (prob() <= 50) {
+            add_customer_list(booth4, customers4);
         }
 
     }
@@ -246,4 +264,26 @@ int serve_customer_vector(vector <Customer>& booth, int idx) {
         cout << "\t" << "Line is empty." << endl;
     }
     return idx;
+}
+
+void add_customer_list(list <Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers) {
+    // Adds a customer to the list by selecting a random entry in the customers array
+
+    int index = rand() % MAX_CUSTOMERS;
+    const Customer& customer = customers[index];
+
+    booth.push_back(customer);
+    cout << "\t" << customer.name << " arrived." << endl;
+}
+
+void serve_customer_list(list <Customer>& booth) {
+    // Simulates serving the front customer in the list
+
+    if (!booth.empty()) {
+        const Customer& customer = booth.front();
+        cout << "\t" << customer.name << " served " << customer.order << endl;
+        booth.pop_front();
+    } else {
+        cout << "\t" << "Line is empty." << endl;
+    }
 }
