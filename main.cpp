@@ -69,6 +69,7 @@ int main() {
     vector <Customer> booth3;
     int idx = 0; // To keep track of vector front of line
 
+    // Initial 3 customers
     cout << "Time period 0:" << endl;
     cout << " Booth 1" << endl;
     for (int i = 0; i < 3; i++) {
@@ -83,6 +84,7 @@ int main() {
         add_customer_vector(booth3, customers3);
     }
 
+    // Time periods
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
 
