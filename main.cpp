@@ -54,7 +54,6 @@ int main() {
         customerCount++;
     }
     inFile.close();
-
     //print_customer_array(customers, customerCount);
 
     // Simulation of coffee booth with singly linked list
@@ -62,9 +61,14 @@ int main() {
     for (int i = 0; i < 3; i++) {
         add_customer_sll(head, customers);
     }
-    print_sll(head);
+    //print_sll(head);
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
+        serve_customer_sll(head);
+        int pr = prob();
+        if (pr <= 50) {
+            add_customer_sll(head, customers);
+        }
 
     }
 
@@ -121,7 +125,7 @@ void serve_customer_sll(CustomerNode*& head) {
     // Simulates serving the head customer
 
     if (head) {
-        cout << head->name << "served " << head->order << endl;
+        cout << head->name << " served " << head->order << endl;
         remove_head_sll(head);
     } else {
         cout << "Line is empty." << endl;
