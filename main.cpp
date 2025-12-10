@@ -1,6 +1,7 @@
 // COMSC 210 | Final 2 | 9 DEC 2025
 // IDE: VS Code
 
+#include <cstdlib>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -28,6 +29,7 @@ struct CustomerNode {
 // Function prototypes
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
 void add_node_sll(CustomerNode*& head, const string& name, const string& order);
+void add_customer_sll(CustomerNode*& head, const Customer& customer);
 void remove_head_sll(CustomerNode*& head);
 void serve_customer_sll(CustomerNode*& head);
 
@@ -55,7 +57,10 @@ int main() {
 
     // Simulation of coffee booth with singly linked list
     CustomerNode* head = nullptr;
+    for (int t = 0; t < N_PERIODS; t++) {
+        cout << "Time period " << t + 1 << ":" << endl;
 
+    }
 
     return 0;
 }
@@ -112,4 +117,9 @@ void serve_customer_sll(CustomerNode*& head) {
     } else {
         cout << "Line is empty." << endl;
     }
+}
+
+int prob() {
+    // Random int 1-100
+    return rand() % 100 + 1;
 }
