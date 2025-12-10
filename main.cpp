@@ -37,6 +37,10 @@ void serve_customer_sll(CustomerNode*& head);
 int prob();
 void print_sll(const CustomerNode* head);
 
+void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
+void serve_customer_deque(deque<Customer>& booth);
+
+
 // -----------------------
 // Main
 // -----------------------
@@ -72,18 +76,20 @@ int main() {
     }
     cout << " Booth 2" << endl;
     for (int i = 0; i < 3; i++) {
-        int index = rand() % MAX_CUSTOMERS;
-        booth2.push_back(customers[index]);
-        cout << "\t" << customers[index].name << " arrived." << endl;
-    }
-        
+        add_customer_deque(booth2, customers);
+    }        
 
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
+        cout << " Booth 1" << endl;
         serve_customer_sll(booth1Head);
-        int pr = prob();
-        if (pr <= 50) {
+        if (prob() <= 50) {
             add_customer_sll(booth1Head, customers);
+        }
+        cout << " Booth 2" << endl;
+        serve_customer_deque(booth2);
+        if (prob() <= 50) {
+            add_customer_deque(booth2, customers);
         }
 
     }
@@ -162,4 +168,26 @@ void print_sll(const CustomerNode* head) {
 int prob() {
     // Random int 1-100
     return rand() % 100 + 1;
+}
+
+void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers) {
+    // Adds a customer to the deque by selecting a random entry in the customers array
+
+    int index = rand() % MAX_CUSTOMERS;
+    const Customer& customer = customers[index];
+
+    booth.push_back(customer);
+    cout << "\t" << customer.name << " arrived." << endl;
+}
+
+void serve_customer_deque(deque<Customer>& booth) {
+    // Simulates serving the front customer in the deque
+
+    if (!booth.empty()) {
+        const Customer& customer = booth.front();
+        cout << "\t" << customer.name << " served " << customer.order << endl;
+        booth.pop_front();
+    } else {
+        cout << "\t" << "Line is empty." << endl;
+    }
 }
