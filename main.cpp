@@ -12,7 +12,8 @@
 using namespace std;
 
 // Constants
-const string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers.txt";
+const string FILENAME_1 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers1.txt";
+const string FILENAME_2 = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers2.txt";
 const int MAX_CUSTOMERS = 100;
 const int N_PERIODS = 10;
 
@@ -29,6 +30,7 @@ struct CustomerNode {
 };
 
 // Function prototypes
+int read_customer_data(const string& filename, array<Customer, MAX_CUSTOMERS>& customers);
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
 void add_node_sll(CustomerNode*& head, const string& name, const string& order);
 void add_customer_sll(CustomerNode*& head, const array<Customer, MAX_CUSTOMERS>& customers);
@@ -50,8 +52,15 @@ int main() {
     srand(static_cast<unsigned int>(time(0)));
 
     // Read file into array of Customers
+    array<Customer, MAX_CUSTOMERS> customers1;
+    read_customer_data(FILENAME_1, customers1);
+
+    array<Customer, MAX_CUSTOMERS> customers2;
+    read_customer_data(FILENAME_2, customers2);
+
+    /*
     array<Customer, MAX_CUSTOMERS> customers;
-    ifstream inFile(FILENAME);
+    ifstream inFile(FILENAME_1);
     if (!inFile) {
         cerr << "Error opening file." << endl;
         return 1;
@@ -63,7 +72,7 @@ int main() {
         customerCount++;
     }
     inFile.close();
-    //print_customer_array(customers, customerCount);
+    //print_customer_array(customers, customerCount); */
 
     // Simulation of booths : booth1: SLL; booth2: deque
     CustomerNode* booth1Head = nullptr;
@@ -72,24 +81,26 @@ int main() {
     cout << "Time period 0:" << endl;
     cout << " Booth 1" << endl;
     for (int i = 0; i < 3; i++) {
-        add_customer_sll(booth1Head, customers);
+        add_customer_sll(booth1Head, customers1);
     }
     cout << " Booth 2" << endl;
     for (int i = 0; i < 3; i++) {
-        add_customer_deque(booth2, customers);
+        add_customer_deque(booth2, customers2);
     }        
 
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
+
         cout << " Booth 1" << endl;
         serve_customer_sll(booth1Head);
         if (prob() <= 50) {
-            add_customer_sll(booth1Head, customers);
+            add_customer_sll(booth1Head, customers1);
         }
+
         cout << " Booth 2" << endl;
         serve_customer_deque(booth2);
         if (prob() <= 50) {
-            add_customer_deque(booth2, customers);
+            add_customer_deque(booth2, customers2);
         }
 
     }
@@ -100,6 +111,24 @@ int main() {
 // -----------------------
 // Programmer functions
 // -----------------------
+int read_customer_data(const string& filename, array<Customer, MAX_CUSTOMERS>& customers) {
+    // Reads customer data from a file into an array of Customer structs
+
+    ifstream inFile(FILENAME_1);
+    if (!inFile) {
+        cerr << "Error opening file." << endl;
+        return 1;
+    }
+    int count = 0;
+    string name, order;
+    while (count < MAX_CUSTOMERS && inFile >> name >> order) {
+        customers[count] = Customer{name, order};
+        count++;
+    }
+    inFile.close();
+    return 1;
+}
+
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count) {
     // Prints an array of customer objects; mostly for testing
 
