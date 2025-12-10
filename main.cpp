@@ -29,10 +29,11 @@ struct CustomerNode {
 // Function prototypes
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
 void add_node_sll(CustomerNode*& head, const string& name, const string& order);
-void add_customer_sll(CustomerNode*& head, const Customer& customer);
+void add_customer_sll(CustomerNode*& head, const array<Customer, MAX_CUSTOMERS>& customers);
 void remove_head_sll(CustomerNode*& head);
 void serve_customer_sll(CustomerNode*& head);
 int prob();
+void print_sll(const CustomerNode* head);
 
 // -----------------------
 // Main
@@ -58,6 +59,10 @@ int main() {
 
     // Simulation of coffee booth with singly linked list
     CustomerNode* head = nullptr;
+    for (int i = 0; i < 3; i++) {
+        add_customer_sll(head, customers);
+    }
+    print_sll(head);
     for (int t = 0; t < N_PERIODS; t++) {
         cout << "Time period " << t + 1 << ":" << endl;
 
@@ -121,6 +126,17 @@ void serve_customer_sll(CustomerNode*& head) {
     } else {
         cout << "Line is empty." << endl;
     }
+}
+
+void print_sll(const CustomerNode* head) {
+    // Prints the singly linked list; mostly for testing
+
+    const CustomerNode* tmp = head;
+    while (tmp) {
+        cout << tmp->name << " " << tmp->order << ", ";
+        tmp = tmp->next;
+    }
+    cout << endl;
 }
 
 int prob() {
