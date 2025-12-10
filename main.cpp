@@ -32,6 +32,7 @@ void add_node_sll(CustomerNode*& head, const string& name, const string& order);
 void add_customer_sll(CustomerNode*& head, const Customer& customer);
 void remove_head_sll(CustomerNode*& head);
 void serve_customer_sll(CustomerNode*& head);
+int prob();
 
 // -----------------------
 // Main
@@ -91,11 +92,14 @@ void add_node_sll(CustomerNode*& head, const string& name, const string& order) 
     }
 }
 
-void add_customer_sll(CustomerNode*& head, const Customer& customer) {
-    // Adds a customer to the singly linked list by calling add_node_sll on a customer object
+void add_customer_sll(CustomerNode*& head, const array<Customer, MAX_CUSTOMERS>& customers) {
+    // Adds a customer to the singly linked list by calling add_node_sll on a random entry in the customers array
 
-    add_node_sll(head, customer->name, customer->order);
-    cout << customer->name << " arrived." << endl;
+    int index = rand() % MAX_CUSTOMERS;
+    const Customer& customer = customers[index];
+
+    add_node_sll(head, customer.name, customer.order);
+    cout << customer.name << " arrived." << endl;
 }
 
 void remove_head_sll(CustomerNode*& head) {
