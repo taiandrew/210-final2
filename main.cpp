@@ -42,7 +42,8 @@ int prob();
 void print_sll(const CustomerNode* head);
 void add_customer_deque(deque<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
 void serve_customer_deque(deque<Customer>& booth);
-
+void add_customer_vector(vector<Customer>& booth, const array<Customer, MAX_CUSTOMERS>& customers);
+int serve_customer_vector(vector<Customer>& booth, int idx);
 
 // -----------------------
 // Main
@@ -59,10 +60,14 @@ int main() {
     array<Customer, MAX_CUSTOMERS> customers2;
     read_customer_data(FILENAME_2, customers2);
 
+    array<Customer, MAX_CUSTOMERS> customers3;
+    read_customer_data(FILENAME_3, customers3);
+
     // Simulation of booths : booth1: SLL; booth2: deque
     CustomerNode* booth1Head = nullptr;
     deque <Customer> booth2;
     vector <Customer> booth3;
+    static int idx = 0; // To keep track of vector front of line
 
     cout << "Time period 0:" << endl;
     cout << " Booth 1" << endl;
@@ -75,7 +80,7 @@ int main() {
     }
     cout << " Booth 3" << endl;
     for (int i = 0; i < 3; i++) {
-
+        add_customer_vector(booth3, customers3);
     }
 
     for (int t = 0; t < N_PERIODS; t++) {
@@ -91,6 +96,12 @@ int main() {
         serve_customer_deque(booth2);
         if (prob() <= 50) {
             add_customer_deque(booth2, customers2);
+        }
+
+        cout << " Booth 3" << endl;
+        idx = serve_customer_vector(booth3, idx);
+        if (prob() <= 50) {
+            add_customer_vector(booth3, customers3);
         }
 
     }
@@ -221,14 +232,15 @@ void add_customer_vector(vector <Customer>& booth, const array<Customer, MAX_CUS
     cout << "\t" << customer.name << " arrived." << endl;
 }
 
-void serve_customer_vector(vector <Customer>& booth) {
+int serve_customer_vector(vector <Customer>& booth, int idx) {
     // Simulates serving the front customer in the vector
+    // Need to keep track of index of next customer to serve
 
-    if (!booth.empty()) {
-        const Customer& customer = booth.front();
+    if (booth.size() <= idx) {
+        Customer customer = booth[idx];
         cout << "\t" << customer.name << " served " << customer.order << endl;
-        
-        
+        idx++;
+        return idx;
     } else {
         cout << "\t" << "Line is empty." << endl;
     }
