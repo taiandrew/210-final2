@@ -256,7 +256,7 @@ int serve_customer_vector(vector <Customer>& booth, int idx) {
     // Simulates serving the front customer in the vector
     // Need to keep track of index of next customer to serve
 
-    if (booth.size() >= idx) {
+    if (booth.size() > idx) {
         Customer customer = booth[idx];
         cout << "\t" << customer.name << " sold " << customer.order << " bracelet." << endl;
         idx++;
