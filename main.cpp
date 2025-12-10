@@ -7,8 +7,9 @@
 
 using namespace std;
 
-struct Node {
+struct CustomerNode {
     string name;
     string order;
+    CustomerNode* next;
 };
 
