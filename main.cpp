@@ -67,5 +67,13 @@ void add_customer_sll(CustomerNode*& head, const string& name, const string& ord
     // Adds a customer to the end of the singly linked list
 
     CustomerNode* newNode = new CustomerNode{name, order, nullptr};
-
+    if (!head) {
+        head = newNode;
+    } else {
+        CustomerNode* tmp = head;
+        while (tmp->next) {
+            tmp = tmp->next;
+        }
+        tmp->next = newNode;
+    }
 }
