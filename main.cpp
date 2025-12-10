@@ -26,6 +26,9 @@ struct CustomerNode {
 
 // Function prototypes
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
+void add_node_sll(CustomerNode*& head, const string& name, const string& order);
+void remove_head_sll(CustomerNode*& head);
+void serve_customer_sll(CustomerNode*& head);
 
 // Main
 int main() {
@@ -63,7 +66,7 @@ void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int c
     }
 }
 
-void add_customer_sll(CustomerNode*& head, const string& name, const string& order) {
+void add_node_sll(CustomerNode*& head, const string& name, const string& order) {
     // Adds a customer to the end of the singly linked list
 
     CustomerNode* newNode = new CustomerNode{name, order, nullptr};
@@ -78,12 +81,30 @@ void add_customer_sll(CustomerNode*& head, const string& name, const string& ord
     }
 }
 
-void remove_head_customer_sll(CustomerNode*& head) {
+void add_customer_sll(CustomerNode*& head, const string& name, const string& order) {
+    // Adds a customer to the singly linked list by calling add_node_sll
+
+    add_node_sll(head, name, order);
+    cout << name << " arrived." << endl;
+}
+
+void remove_head_sll(CustomerNode*& head) {
     // Removes the head customer from the singly linked list
 
     if (head) {
         CustomerNode* temp = head;
         head = head->next;
         delete temp;
+    }
+}
+
+void serve_customer_sll(CustomerNode*& head) {
+    // Simulates serving the head customer
+
+    if (head) {
+        cout << head->name << "served " << head->order << endl;
+        remove_head_sll(head);
+    } else {
+        cout << "Line is empty." << endl;
     }
 }
