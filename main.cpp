@@ -9,8 +9,8 @@
 using namespace std;
 
 // Constants
-string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers.txt";
-int MAX_CUSTOMERS = 100;
+const string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers.txt";
+const int MAX_CUSTOMERS = 100;
 
 // Structs
 struct Customer {
@@ -24,10 +24,14 @@ struct CustomerNode {
     CustomerNode* next;
 };
 
+// Function prototypes
+void print_customer_array(const array<Customer, 100>& customers, int count);
+
+// Main
 int main() {
 
     // Read file into array of Customers
-    array<Customer, 100> customers;
+    array<Customer, MAX_CUSTOMERS> customers;
     ifstream inFile(FILENAME);
     if (!inFile) {
         cerr << "Error opening file." << endl;
@@ -41,5 +45,16 @@ int main() {
     }
     inFile.close();
 
+    print_customer_array(customers, customerCount);
+
     return 0;
+}
+
+// Programmer functions
+void print_customer_array(const array<Customer, 100>& customers, int count) {
+    // Prints an array of customer objects
+
+    for (int i = 0; i < count; i++) {
+        cout << customers[i].name << " " << customers[i].order << endl;
+    }
 }
