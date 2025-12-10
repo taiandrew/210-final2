@@ -25,7 +25,7 @@ struct CustomerNode {
 };
 
 // Function prototypes
-void print_customer_array(const array<Customer, 100>& customers, int count);
+void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count);
 
 // Main
 int main() {
@@ -55,7 +55,7 @@ int main() {
 }
 
 // Programmer functions
-void print_customer_array(const array<Customer, 100>& customers, int count) {
+void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count) {
     // Prints an array of customer objects; mostly for testing
 
     for (int i = 0; i < count; i++) {
@@ -75,5 +75,15 @@ void add_customer_sll(CustomerNode*& head, const string& name, const string& ord
             tmp = tmp->next;
         }
         tmp->next = newNode;
+    }
+}
+
+void remove_head_customer_sll(CustomerNode*& head) {
+    // Removes the head customer from the singly linked list
+
+    if (head) {
+        CustomerNode* temp = head;
+        head = head->next;
+        delete temp;
     }
 }
