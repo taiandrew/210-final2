@@ -114,7 +114,7 @@ int main() {
 int read_customer_data(const string& filename, array<Customer, MAX_CUSTOMERS>& customers) {
     // Reads customer data from a file into an array of Customer structs
 
-    ifstream inFile(FILENAME_1);
+    ifstream inFile(filename);
     if (!inFile) {
         cerr << "Error opening file." << endl;
         return 1;
