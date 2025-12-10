@@ -11,6 +11,7 @@ using namespace std;
 // Constants
 const string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/210-final2/customers.txt";
 const int MAX_CUSTOMERS = 100;
+const int N_PERIODS = 10;
 
 // Structs
 struct Customer {
@@ -30,7 +31,9 @@ void add_node_sll(CustomerNode*& head, const string& name, const string& order);
 void remove_head_sll(CustomerNode*& head);
 void serve_customer_sll(CustomerNode*& head);
 
+// -----------------------
 // Main
+// -----------------------
 int main() {
 
     // Read file into array of Customers
@@ -57,7 +60,9 @@ int main() {
     return 0;
 }
 
+// -----------------------
 // Programmer functions
+// -----------------------
 void print_customer_array(const array<Customer, MAX_CUSTOMERS>& customers, int count) {
     // Prints an array of customer objects; mostly for testing
 
@@ -81,11 +86,11 @@ void add_node_sll(CustomerNode*& head, const string& name, const string& order) 
     }
 }
 
-void add_customer_sll(CustomerNode*& head, const string& name, const string& order) {
-    // Adds a customer to the singly linked list by calling add_node_sll
+void add_customer_sll(CustomerNode*& head, const Customer& customer) {
+    // Adds a customer to the singly linked list by calling add_node_sll on a customer object
 
-    add_node_sll(head, name, order);
-    cout << name << " arrived." << endl;
+    add_node_sll(head, customer->name, customer->order);
+    cout << customer->name << " arrived." << endl;
 }
 
 void remove_head_sll(CustomerNode*& head) {
